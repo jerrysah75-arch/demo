@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">>
+    <title>Ai Little Star Secodary Boarding College Notice Analyser $ Chartbot</title>
+<body>
+    <body>
+<div class="container">
+  <h2>AI-Based College Notice Analyzer</h2>
+
+  <label>📄 Paste College Notice:</label>
+  <textarea id="noticeText" placeholder="Paste notice here..."></textarea>
+  <button onclick="analyzeNotice()">Analyze Notice</button>
+
+  <div id="output"></div>
+
+  <div class="chat-box">
+    <h3>🤖 Student Chatbot</h3>
+    <input type="text" id="userQuestion" placeholder="Ask your question..." style="width:100%;padding:8px;">
+    <button onclick="chatBot()">Ask</button>
+    <div id="chatOutput"></div>
+  </div>
+</div>
+
+<script>
+let savedNotice = "";
+
+function analyzeNotice() {
+  savedNotice = document.getElementById("noticeText").value.toLowerCase();
+  let result = "<b>Important Information:</b><br>";
+
+  if (savedNotice.includes("exam")) result += "📌 Exam related notice<br>";
+  if (savedNotice.includes("fee")) result += "💰 Fee related information<br>";
+  if (savedNotice.includes("date")) result += "📅 Important date mentioned<br>";
+  if (savedNotice.includes("deadline")) result += "⏰ Deadline found<br>";
+
+  if (result === "<b>Important Information:</b><br>") {
+    result += "No important keywords found.";
+  }
+
+  document.getElementById("output").innerHTML = result;
+}
+
+function chatBot() {
+  let question = document.getElementById("userQuestion").value.toLowerCase();
+  let answer = "Sorry, information not found in notice.";
+
+  if (question.includes("exam") && savedNotice.includes("exam")) {
+    answer = "This notice is related to exams. Please check exam dates carefully.";
+  }
+  else if (question.includes("fee") && savedNotice.includes("fee")) {
+    answer = "This notice contains fee-related information.";
+  }
+  else if (question.includes("date")) {
+    answer = "Important dates are mentioned in the notice.";
+  }
+  else if (question.includes("deadline")) {
+    answer = "Yes, deadline is mentioned. Please submit before last date.";
+  }
+
+  document.getElementById("chatOutput").innerHTML = "🤖 " + answer;
+}
+</body>
+</head>
+</html>
